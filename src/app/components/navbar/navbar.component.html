@@ -1,0 +1,46 @@
+<header>
+  <div class="container bar">
+    <a class="brand" routerLink="/" (click)="menuOpen.set(false)">
+      <span class="monogram" aria-hidden="true">{{ profile.initials }}</span>
+      <span>{{ profile.displayName }}</span>
+    </a>
+
+    <nav id="primary-nav" aria-label="Primary" [class.open]="menuOpen()">
+      <ul>
+        @for (item of navItems; track item.path) {
+          <li>
+            <a
+              [routerLink]="item.path"
+              routerLinkActive
+              ariaCurrentWhenActive="page"
+              [routerLinkActiveOptions]="{ exact: true }"
+              (click)="menuOpen.set(false)"
+            >{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="controls">
+      <button
+        type="button"
+        class="icon-button"
+        [attr.aria-label]="themeService.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+        (click)="themeService.toggle()"
+      >
+        <app-icon [name]="themeService.theme() === 'dark' ? 'sun' : 'moon'" />
+      </button>
+      <button
+        #menuButton
+        type="button"
+        class="icon-button menu-button"
+        aria-controls="primary-nav"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+        (click)="menuOpen.set(!menuOpen())"
+      >
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </div>
+</header>

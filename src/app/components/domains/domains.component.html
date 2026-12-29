@@ -1,0 +1,45 @@
+<section class="section" aria-labelledby="domains-title">
+  <div class="container">
+    <h1 id="domains-title">Industry &amp; domain expertise</h1>
+    <p class="section-lead">The business and engineering areas behind the software.</p>
+
+    <div class="grid">
+      @for (domain of domains; track domain.title) {
+        <article class="card">
+          <app-icon class="card-icon" [name]="domain.icon" />
+          <h2>{{ domain.title }}</h2>
+          @if (domain.note) { <p class="note">{{ domain.note }}</p> }
+          <p class="description">{{ domain.description }}</p>
+
+          @if (domain.technologies.length) {
+            <ul class="tags" [attr.aria-label]="domain.title + ' technologies'">
+              @for (tech of domain.technologies; track tech) {
+                <li>{{ tech }}</li>
+              }
+            </ul>
+          }
+
+          <details>
+            <summary>
+              What it covers <span class="visually-hidden">: {{ domain.title }}</span>
+              <app-icon name="chevron-down" />
+            </summary>
+            <ul class="topics">
+              @for (topic of domain.topics; track topic) {
+                <li>{{ topic }}</li>
+              }
+            </ul>
+            @if (domain.documentTypes; as types) {
+              <h3>Document types</h3>
+              <ul class="topics">
+                @for (type of types; track type) {
+                  <li>{{ type }}</li>
+                }
+              </ul>
+            }
+          </details>
+        </article>
+      }
+    </div>
+  </div>
+</section>

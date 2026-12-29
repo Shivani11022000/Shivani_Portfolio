@@ -1,0 +1,28 @@
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* align-items: start lets one card open without stretching its neighbours. */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1rem; margin-top: 2rem; }
+.card { padding: 1.5rem 1.5rem 0.5rem; border: 1px solid var(--border); border-radius: 0.75rem;
+  background: var(--surface); transition: border-color 0.2s; }
+.card:hover { border-color: var(--accent); }
+.card-icon { width: 1.75rem; height: 1.75rem; color: var(--accent); }
+
+h2 { margin: 0.75rem 0 0; font-size: 1.125rem; line-height: 1.3; }
+.note { width: fit-content; margin: 0.6rem 0 0; padding: 0.1rem 0.7rem; border: 1px solid var(--accent-2);
+  border-radius: 999px; color: var(--accent-2); font-size: 0.875rem; font-weight: 500; }
+.description { margin: 0.6rem 0 0; color: var(--text-muted); font-size: 0.9375rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+.tags li { padding: 0.15rem 0.55rem; border-radius: 0.4rem; background: var(--bg); color: var(--text-muted);
+  font-size: 0.875rem; }
+
+details { margin-top: 1rem; border-top: 1px solid var(--border); }
+details[open] { padding-bottom: 1rem; }
+h3 { margin: 1rem 0 0.35rem; font-size: 0.9375rem; }
+.topics { font-size: 0.9375rem; }
+.topics li { position: relative; padding: 0.15rem 0 0.15rem 1.1rem; }
+.topics li::before { content: ''; position: absolute; left: 0; top: 0.75rem; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--accent); }
+
+@media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .grid { grid-template-columns: minmax(0, 1fr); } }

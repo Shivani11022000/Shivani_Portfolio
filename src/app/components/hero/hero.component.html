@@ -1,0 +1,58 @@
+<section aria-labelledby="hero-title">
+  <div class="container layout">
+    <div class="intro">
+      <h1 id="hero-title">Hi, I'm <span class="name">{{ profile.displayName }}</span></h1>
+      <p class="role">{{ profile.role }}</p>
+      <p class="summary">{{ profile.shortIntro }}</p>
+
+      <div class="actions">
+        <a class="button primary" routerLink="/experience">View My Work <app-icon name="arrow-right" /></a>
+        @if (contact.resumeFile; as file) {
+          <a class="button" [href]="file" download>Download Resume <app-icon name="download" /></a>
+        }
+        <a class="button" routerLink="/contact">Let's Connect</a>
+      </div>
+
+      <ul class="badges" aria-label="Core technologies">
+        @for (skill of skills; track skill.name) {
+          <li>{{ skill.name }}</li>
+        }
+      </ul>
+
+      <ul class="social" aria-label="Social links">
+        @for (link of socialLinks; track link.label) {
+          <li>
+            <a
+              [href]="link.href"
+              [attr.target]="link.external ? '_blank' : null"
+              [attr.rel]="link.external ? 'noopener noreferrer' : null"
+            >
+              <app-icon [name]="link.icon" /> {{ link.label }}
+              @if (link.external) { <span class="visually-hidden">(opens in a new tab)</span> }
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <figure class="stack">
+      <figcaption>How I build: from interface to data</figcaption>
+      <ol>
+        @for (layer of profile.stackLayers; track layer.name) {
+          <li>
+            <div class="layer">
+              <app-icon [name]="layer.icon" />
+              <div>
+                <strong>{{ layer.name }}</strong>
+                <span>{{ layer.detail }}</span>
+              </div>
+            </div>
+            @if (layer.linkToNext) {
+              <p class="link">{{ layer.linkToNext }}</p>
+            }
+          </li>
+        }
+      </ol>
+    </figure>
+  </div>
+</section>

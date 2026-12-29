@@ -1,0 +1,24 @@
+<footer>
+  <div class="container bar">
+    <p>
+      <strong>{{ profile.displayName }}</strong>
+      <span>{{ profile.role }}</span>
+      <span>© {{ year }}</span>
+    </p>
+    <ul aria-label="Footer links">
+      @for (link of socialLinks; track link.label) {
+        <li>
+          <a
+            [href]="link.href"
+            [attr.target]="link.external ? '_blank' : null"
+            [attr.rel]="link.external ? 'noopener noreferrer' : null"
+          >
+            <app-icon [name]="link.icon" /> {{ link.label }}
+            @if (link.external) { <span class="visually-hidden">(opens in a new tab)</span> }
+          </a>
+        </li>
+      }
+      <li><button type="button" (click)="backToTop()">Back to top <app-icon name="arrow-up" /></button></li>
+    </ul>
+  </div>
+</footer>

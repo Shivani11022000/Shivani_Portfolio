@@ -1,0 +1,53 @@
+<section class="section" aria-labelledby="contact-title">
+  <div class="container layout">
+    <div>
+      <h1 id="contact-title">Let's connect</h1>
+      <p class="section-lead">
+        Have a question about my work, or want to talk about .NET and Angular development?
+        {{ primary.label }} is the best way to reach me.
+      </p>
+      <div class="actions">
+        <a
+          class="button primary"
+          [href]="primary.href"
+          [attr.target]="primary.external ? '_blank' : null"
+          [attr.rel]="primary.external ? 'noopener noreferrer' : null"
+        >
+          <app-icon [name]="primary.icon" />
+          {{ primary.external ? 'Message me on ' + primary.label : 'Send me an email' }}
+          @if (primary.external) { <span class="visually-hidden">(opens in a new tab)</span> }
+        </a>
+        @if (resumeFile; as file) {
+          <a class="button" [href]="file" download>Download Resume <app-icon name="download" /></a>
+        }
+      </div>
+    </div>
+
+    <dl>
+      <div>
+        <dt>Name</dt>
+        <dd>{{ profile.fullName }}</dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>{{ profile.location }}</dd>
+      </div>
+      @for (method of methods; track method.label) {
+        <div>
+          <dt>{{ method.label }}</dt>
+          <dd>
+            <a
+              [href]="method.href"
+              [attr.target]="method.external ? '_blank' : null"
+              [attr.rel]="method.external ? 'noopener noreferrer' : null"
+            >{{ method.value }}</a>
+            <button type="button" [attr.aria-label]="'Copy ' + method.label" (click)="copy(method)">
+              {{ copied() === method.label ? 'Copied' : 'Copy' }}
+            </button>
+          </dd>
+        </div>
+      }
+    </dl>
+    <p class="status" role="status" [class.visually-hidden]="copied()">{{ status() }}</p>
+  </div>
+</section>

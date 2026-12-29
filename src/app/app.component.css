@@ -1,0 +1,5 @@
+/* Column layout keeps the footer at the bottom of short pages. */
+:host { display: flex; flex-direction: column; min-height: 100dvh; }
+main { flex: 1; display: flex; flex-direction: column; }
+.next { display: flex; justify-content: flex-end; padding-bottom: 2.5rem; }
+.next a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-weight: 600; }

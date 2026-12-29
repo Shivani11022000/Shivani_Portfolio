@@ -1,0 +1,9 @@
+footer { border-top: 1px solid var(--border); background: var(--bg); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem;
+  padding-block: 1rem; }
+p { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 0; font-size: 0.9375rem; }
+p span { color: var(--text-muted); }
+ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+a, button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0; border: 0;
+  background: none; color: var(--text); font: inherit; font-size: 0.9375rem; text-decoration: none; cursor: pointer; }
+a:hover, button:hover { color: var(--accent); }

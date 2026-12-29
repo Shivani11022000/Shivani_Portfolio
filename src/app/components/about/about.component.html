@@ -1,0 +1,22 @@
+<section class="section" aria-labelledby="about-title">
+  <div class="container layout">
+    <div class="summary">
+      <h1 id="about-title">About me</h1>
+      @for (paragraph of about.paragraphs; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+
+    <ul class="highlights">
+      @for (item of about.highlights; track item.title) {
+        <li>
+          <app-icon [name]="item.icon" />
+          <div>
+            <h2>{{ item.title }}</h2>
+            <p>{{ item.text }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

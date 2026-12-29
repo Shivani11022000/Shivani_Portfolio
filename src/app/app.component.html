@@ -1,0 +1,11 @@
+<button type="button" class="skip-link" (click)="focusMain()">Skip to main content</button>
+<app-navbar />
+<main #main tabindex="-1">
+  <router-outlet />
+  @if (nextPage(); as next) {
+    <div class="container next">
+      <a [routerLink]="next.path">Next: {{ next.label }} <app-icon name="arrow-right" /></a>
+    </div>
+  }
+</main>
+<app-footer />
